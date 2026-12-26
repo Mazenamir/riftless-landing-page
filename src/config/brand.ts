@@ -7,7 +7,8 @@ export const BRAND_CONFIG = {
   /**
    * عدّل رقم الواتساب هنا بالصيغة الدولية بدون + أو مسافات (مثال: 201012345678)
    */
-  whatsappNumber: '201000000000',
+  whatsappNumber: '201002372983',
+  whatsappDisplay: '+201002372983',
   email: 'hello@riftless.ai',
   serviceRegion: 'مصر والخليج العربي',
 } as const;

@@ -332,14 +332,19 @@ export function ContactAutomationHub({ onNotify }: ContactAutomationHubProps) {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', alignItems: 'flex-start' }}>
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="clau-link"
-              >
-                واتساب مباشر — ابعت كلمة «{BRAND_CONFIG.triggerWord}» ↗
-              </a>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '0.6rem' }}>
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="clau-link"
+                >
+                  واتساب مباشر — ابعت كلمة «{BRAND_CONFIG.triggerWord}» ↗
+                </a>
+                <span dir="ltr" style={{ opacity: 0.85, fontVariantNumeric: 'tabular-nums' }}>
+                  {BRAND_CONFIG.whatsappDisplay}
+                </span>
+              </div>
               <a href={`mailto:${BRAND_CONFIG.email}`} className="clau-link">
                 {BRAND_CONFIG.email} ↗
               </a>

@@ -79,9 +79,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                 </div>
 
                 <div className="gallery-caption">
-                  <span>
-                    {project.clientName} — {project.location}
-                  </span>
+                  <span>{project.clientName}</span>
                   <span style={{ opacity: 0.72 }}>
                     {project.sectorLabel} · {project.tools.slice(0, 3).join(' / ')}
                   </span>
@@ -141,9 +139,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                 </div>
 
                 <div className="gallery-caption">
-                  <span>
-                    {project.clientName} — {project.location}
-                  </span>
+                  <span>{project.clientName}</span>
                   <span style={{ opacity: 0.72 }}>
                     {project.sectorLabel} · {project.tools.slice(0, 3).join(' / ')}
                   </span>

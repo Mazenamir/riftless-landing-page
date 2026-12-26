@@ -4,10 +4,12 @@
   top: 0;
   inset-inline: 0;
   z-index: var(--z-nav);
-  padding: 18px var(--pad-side);
+  padding: 16px var(--pad-side);
   background: transparent;
   pointer-events: none;
-  transition: color 0.25s var(--ease-clau);
+  transition:
+    color 0.25s var(--ease-clau),
+    background-color 0.25s var(--ease-clau);
 }
 
 .brand-logo-badge {
@@ -24,7 +26,7 @@
 
 .brand-logo-badge img {
   display: block;
-  width: 118px;
+  width: 112px;
   height: auto;
   aspect-ratio: 1024 / 341;
   object-fit: contain;
@@ -48,21 +50,148 @@
   gap: 1.5rem;
 }
 
-.corner-nav-cluster {
-  display: flex;
+.corner-nav-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.corner-nav-toggle {
+  display: inline-flex;
   align-items: center;
-  gap: clamp(1.5rem, 6vw, 110px);
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-grotesk);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  anchor-name: --menu-button;
+}
+
+.corner-nav-toggle:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.corner-nav-list {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.5rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: var(--pad-side);
+  inline-size: min(76dvw, 17rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin: 0;
+  margin-block-start: 0.5rem;
+  padding: 0.6rem;
+  list-style: none;
+  border-radius: 16px;
+  border: 2px solid var(--color-ink);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 14px 34px rgba(26, 26, 26, 0.22);
+  overflow: auto;
   pointer-events: auto;
 }
 
-.corner-nav-solo {
-  pointer-events: auto;
+.corner-nav-list:not(:is(:popover-open, .\:popover-open)) {
+  display: none;
+}
+
+.corner-nav-list:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.corner-nav-list a {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  color: inherit;
+  font-weight: 700;
+}
+
+.corner-nav-list a:hover {
+  background-color: rgba(142, 147, 255, 0.2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .corner-nav-list[popover] {
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity 0.2s var(--ease-clau),
+      translate 0.2s var(--ease-clau),
+      display 0.2s,
+      overlay 0.2s;
+    transition-behavior: allow-discrete;
+  }
+
+  .corner-nav-list[popover]:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .corner-nav-list[popover]:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+}
+
+.corner-nav.is-measuring * {
+  transition: none !important;
+}
+
+.corner-nav.is-wide .corner-nav-toggle {
+  display: none;
+}
+
+.corner-nav.is-wide .corner-nav-list {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+
+.corner-nav.is-wide .corner-nav-list a {
+  padding: 0.25rem 0;
+}
+
+.corner-nav.is-wide .corner-nav-list a:hover {
+  background-color: transparent;
+}
+
+.corner-nav.is-wide .corner-nav-list::backdrop {
+  display: none;
 }
 
 @media (max-width: 768px) {
   .corner-nav {
-    padding: 18px var(--pad-side);
+    padding: 12px var(--pad-side);
     background-color: rgba(142, 147, 255, 0.94);
+    backdrop-filter: blur(8px);
     color: var(--color-ink) !important;
     pointer-events: auto;
   }
@@ -72,9 +201,13 @@
     color: var(--color-paper) !important;
   }
 
-  .corner-nav-cluster {
-    gap: 1.1rem;
-    flex-wrap: wrap;
+  .brand-logo-badge {
+    padding: 4px 10px;
+    border-radius: 10px;
+  }
+
+  .brand-logo-badge img {
+    width: 88px;
   }
 }
 
@@ -118,25 +251,25 @@
 
 @media (max-width: 768px) {
   .fixed-sticker {
-    width: 108px;
-    height: 108px;
-    bottom: 16px;
-    left: 16px;
+    width: 76px;
+    height: 76px;
+    bottom: 14px;
+    left: 14px;
   }
 
   .sticker-svg {
-    width: 108px;
-    height: 108px;
+    width: 76px;
+    height: 76px;
   }
 }
 
 /* ================= OPENING LAVENDER CHAPTER (TYPOGRAPHIC HERO) ================= */
 .opening-screen {
-  padding-top: clamp(6rem, 9.5vw, 130px);
+  padding-top: clamp(6.5rem, 10vw, 130px);
   padding-bottom: clamp(1.5rem, 3vw, 36px);
   display: flex;
   flex-direction: column;
-  gap: clamp(2rem, 3.5vw, 44px);
+  gap: clamp(1.5rem, 3.5vw, 44px);
 }
 
 .hero-typo-statement {
